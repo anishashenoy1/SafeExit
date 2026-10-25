@@ -1,0 +1,24 @@
+{
+  "name": "safeexit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev --port 8889",
+    "dev:local": "netlify dev --port 8889 --offline",
+    "db:local": "netlify database migrations apply --offline",
+    "db:status": "netlify database status --offline",
+    "db:generate": "drizzle-kit generate",
+    "source": "python3 scripts/package-source.py"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.1",
+    "@netlify/functions": "^6.0.3",
+    "drizzle-orm": "^1.0.0-beta.22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "drizzle-kit": "^1.0.0-beta.22",
+    "typescript": "^7.0.2"
+  }
+}
