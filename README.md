@@ -1,11 +1,12 @@
 # SafeExit 🛡️
+
 ### Travel safer. Stay connected. Be prepared.
 
-**SafeExit** is a travel-safety web application developed for **recHERsion Hackathon 2026**. It brings together personal safety tools, trip organization, suspicious travel-message assessment, emergency contingency planning, and discreet assistance in one platform.
+SafeExit is a travel-safety web application developed for **recHERsion Hackathon 2026**. It aims to bring together personal safety tools, trip organization, suspicious travel-message assessment, emergency contingency planning, and discreet assistance in one platform.
 
-The goal is to help travellers prepare for unexpected situations, stay connected with trusted contacts, and make more informed decisions throughout their journeys.
+The project is currently being improved, with a focus on making its features more reliable and completing unfinished functionality.
 
-🌐 **Live Website:** https://live-website-build.netlify.app/
+🌐 **Live Website:** https://safeexit-one.vercel.app/
 
 ---
 
@@ -14,17 +15,17 @@ The goal is to help travellers prepare for unexpected situations, stay connected
 - [Overview](#-overview)
 - [Features](#-features)
 - [Technology Stack](#️-technology-stack)
-- [Getting Started](#-getting-started)
 - [Project Structure](#-project-structure)
+- [Development Status](#-development-status)
 - [Safety and Privacy](#-safety-and-privacy)
-- [Limitations](#-limitations)
+- [Limitations](#️-limitations)
 - [Acknowledgements](#-acknowledgements)
 
 ## 💡 Overview
 
-Travelling independently can involve uncertainty, unfamiliar surroundings, suspicious booking or payment requests, and situations where immediate assistance may be difficult to seek.
+Travelling independently can involve unfamiliar surroundings, uncertain situations, suspicious booking or payment requests, and difficulty seeking immediate assistance.
 
-SafeExit brings several travel-safety needs into a single, accessible website. Rather than focusing on a single emergency feature, it combines preparation, awareness, communication, and contingency planning to support users before and during a journey.
+SafeExit aims to address these concerns through a collection of travel-related safety and planning tools in one accessible platform.
 
 ## ✨ Features
 
@@ -32,129 +33,116 @@ SafeExit brings several travel-safety needs into a single, accessible website. R
 
 Designed to help users stay connected with trusted contacts during a journey.
 
-- **Location Sharing:** Share a private link with a trusted contact.
-- **Safety Check-ins:** Set a deadline for confirming that you are safe.
-- **Trusted-Contact Dashboard:** View shared safety information in one place.
-- **Missed Check-in and SOS Alerts:** Intended to help trusted contacts respond when a check-in is missed or assistance is requested.
-- **Expiring Sharing Sessions:** Support time-limited location sharing.
+- Location sharing with trusted contacts.
+- Safety check-ins.
+- Trusted-contact dashboard.
+- SOS and missed check-in alerts.
+- Time-limited sharing sessions.
+
+**Status:** Under development. Live tracking and some related functionality are not yet fully operational.
 
 ### 2. 🧳 Trip Overview & My Trips
 
-A dedicated space for organizing travel information.
+A space intended to help users organise and review their travel information.
 
-- Keep trip details organized.
-- Review planned journeys in one place.
-- Bring trip planning and personal safety tools into a unified experience.
+- Organise trip details.
+- Review planned journeys.
+- Keep travel planning and safety tools together.
 
 ### 3. 🔎 SafeExit Verify
 
-Helps users assess potentially suspicious travel-related messages, booking requests, and payment communications.
+A tool intended to help users assess potentially suspicious travel-related messages, booking requests, and payment communications.
 
-- Identify possible warning signs in a message.
+- Identify possible warning signs.
 - Encourage verification through official booking platforms and payment channels.
-- Provide practical next steps to help users make informed decisions.
+- Provide practical next steps.
 
-**Important:** SafeExit Verify is an awareness and decision-support tool. Its assessment should not be treated as a definitive determination that a message is safe or fraudulent.
+*SafeExit Verify is an awareness and decision-support feature, not a definitive fraud detection system.*
 
 ### 4. 🧭 Plan B Protocol
 
-Encourages users to prepare for unexpected changes during a journey.
+Encourages users to think ahead and prepare for unexpected changes during a journey.
 
-- Think through possible disruptions.
-- Consider alternative plans.
-- Identify practical next steps for uncertain situations.
+- Consider possible travel disruptions.
+- Explore alternative plans.
+- Identify practical next steps.
 
 ### 5. 🤝 Discreet Help
 
-Offers guidance for situations where asking for help openly may feel uncomfortable or unsafe.
+Provides ideas for situations where asking for help openly may feel uncomfortable or unsafe.
 
-- Provides discreet phrases and communication ideas.
-- Suggests possible ways to seek assistance.
-- Encourages users to consider their surroundings and prioritize personal safety.
+- Discreet phrases and communication ideas.
+- Suggestions for seeking assistance.
+- Practical safety considerations.
 
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Website structure and content |
+| HTML5 | Website structure |
 | CSS3 | Styling and layout |
-| JavaScript | Client-side interactions and functionality |
-| Netlify | Frontend hosting and deployment |
+| JavaScript | Client-side interactions |
+| Node.js / npm | Project development environment |
+| Netlify Functions | Serverless backend functionality |
+| Drizzle ORM | Database interaction |
+| Netlify Database | Database integration |
 
-The deployment configuration also references Netlify Functions and database migrations. The exact backend implementation and its deployment status must be verified against the final source code before additional backend technologies are listed.
-
-## 🚀 Getting Started
-
-### Use the live website
-
-Visit **[SafeExit](https://live-website-build.netlify.app/)** in your browser.
-
-### Run the project locally
-
-**Prerequisites**
-- A modern web browser.
-- A local development server.
-- The project source code.
-
-**Steps**
-
-1. Clone or download the project repository.
-2. Open the project folder in your code editor.
-3. Start a local web server from the directory containing the website's entry point.
-4. Open the local URL provided by the server in your browser.
-5. Test the website's features and interactions.
-
-For example, if Python is installed, you can start a basic server from the directory containing `index.html`:
-
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-**Note:** This serves static files only. Features that depend on backend API routes, persistent storage, location services, or notifications require their corresponding services and configuration to be available.
+The project also uses TypeScript and Drizzle Kit for database-related development tasks.
 
 ## 📂 Project Structure
 
-The frontend source includes the following files:
+The repository currently contains the following top-level structure:
 
 ```text
 SafeExit/
-├── index.html
-├── app.js
-├── safety.css
-├── safety.js
-├── styles.css
-├── trips.css
-├── trips.js
-└── netlify.toml
+├── db/
+├── netlify/
+├── public/
+├── scripts/
+├── .gitignore
+├── AGENTS.md
+├── drizzle.config.ts
+├── netlify.toml
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
-- `index.html` — Main HTML entry point.
-- `app.js` — General client-side application logic.
-- `styles.css` — Shared website styling.
-- `safety.css` — Styling for safety-related interfaces.
-- `safety.js` — Client-side safety feature logic.
-- `trips.css` — Styling for trip-related interfaces.
-- `trips.js` — Client-side trip feature logic.
-- `netlify.toml` — Netlify deployment configuration.
+Additional application files and backend implementation are organised within the respective directories.
 
-The exact folder structure may vary depending on the final repository. Backend functions, migration files, environment configuration, and other assets should be included in the repository if they are required to run the complete application.
+## 🚧 Development Status
+
+SafeExit is an ongoing project originally developed for recHERsion Hackathon 2026.
+
+The current Vercel deployment is available for preview, but the application is not yet fully complete.
+
+Current areas for improvement include:
+
+- Resolving inconsistencies across the application.
+- Completing and testing live location tracking.
+- Improving location-sharing and safety-related functionality.
+- Reviewing backend integrations and data handling.
+- Testing features and improving overall reliability.
+
+Development and testing are ongoing.
 
 ## 🔒 Safety and Privacy
 
-SafeExit is designed to support more informed and prepared travel. Users should share personal or location information only with trusted contacts and review the permissions they grant to websites and services.
+SafeExit aims to support safer and more informed travel decisions.
 
+- Share personal and location information only with trusted contacts.
 - Avoid sharing private links publicly.
-- Verify suspicious bookings and payment requests through official channels.
-- Do not rely exclusively on the website during an emergency.
-- Contact the appropriate local emergency services when immediate assistance is needed.
+- Verify suspicious booking and payment requests through official channels.
+- Review website permissions before sharing sensitive information.
+- Do not rely exclusively on the application during an emergency.
 
 ## ⚠️ Limitations
 
-SafeExit is a travel-safety support tool and does not guarantee personal safety, prevent every scam, or replace emergency services.
+SafeExit is intended as a travel-safety support tool. It does not guarantee personal safety, prevent every scam, or replace emergency services.
 
-Features that depend on backend APIs, notifications, location access, or persistent data require those services to be correctly configured and operational. Their availability depends on the deployed implementation.
+Some features, particularly those involving live location tracking, backend integrations, notifications, and persistent data, are still under development or require further testing.
+
+Users should not rely on incomplete features for emergency assistance.
 
 ## 🙌 Acknowledgements
 
