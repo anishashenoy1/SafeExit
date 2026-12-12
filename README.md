@@ -1,6 +1,6 @@
 # SafeExit 🛡️
 
-### Travel safer. Stay connected. Be prepared.
+### A safer journey starts with being prepared. 💜
 
 SafeExit is a travel-safety web application developed for **recHERsion Hackathon 2026**. It aims to bring together personal safety tools, trip organization, suspicious travel-message assessment, emergency contingency planning, and discreet assistance in one platform.
 
@@ -22,10 +22,13 @@ The project is currently being improved, with a focus on making its features mor
 - [Acknowledgements](#-acknowledgements)
 
 ## 💡 Overview
+SafeExit is a women-focused travel safety web application designed to support women navigating journeys independently and confidently.
 
-Travelling independently can involve unfamiliar surroundings, uncertain situations, suspicious booking or payment requests, and difficulty seeking immediate assistance.
+Travelling alone or through unfamiliar surroundings can involve safety concerns, uncertain situations, suspicious booking or payment requests, and difficulty seeking immediate assistance.
 
-SafeExit aims to address these concerns through a collection of travel-related safety and planning tools in one accessible platform.
+SafeExit aims to address these concerns by bringing together personal safety tools, trip organization, suspicious travel-message assessment, emergency contingency planning, and discreet assistance in one platform.
+
+The goal is to make travel safety more accessible, proactive, and easier to manage through a single platform.
 
 ## ✨ Features
 
