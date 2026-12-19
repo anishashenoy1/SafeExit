@@ -15,7 +15,7 @@ The project is currently being improved, with a focus on making its features mor
 - [Overview](#-overview)
 - [Features](#-features)
 - [Technology Stack](#️-technology-stack)
-- - [Local Development](#-local-development)
+- [Local Development](#-local-development)
 - [Project Structure](#-project-structure)
 - [Development Status](#-development-status)
 - [Safety and Privacy](#-safety-and-privacy)
