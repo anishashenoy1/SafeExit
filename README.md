@@ -15,6 +15,7 @@ The project is currently being improved, with a focus on making its features mor
 - [Overview](#-overview)
 - [Features](#-features)
 - [Technology Stack](#️-technology-stack)
+- - [Local Development](#-local-development)
 - [Project Structure](#-project-structure)
 - [Development Status](#-development-status)
 - [Safety and Privacy](#-safety-and-privacy)
@@ -91,6 +92,66 @@ Provides ideas for situations where asking for help openly may feel uncomfortabl
 | Netlify Database | Database integration |
 
 The project also uses TypeScript and Drizzle Kit for database-related development tasks.
+
+
+## 💻 Local Development
+
+Follow these steps to run SafeExit on your local machine.
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js and npm
+- Netlify CLI (available in your system PATH)
+- Git
+
+### Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/anishashenoy1/SafeExit.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd SafeExit
+   ```
+
+3. Install the project dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the local development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the application at:
+
+   `http://localhost:8889`
+
+### Offline Development
+
+To start Netlify Dev in offline mode, run:
+
+```bash
+npm run dev:local
+```
+
+Note that database-dependent features may require additional local database configuration.
+
+### Project Architecture
+
+SafeExit uses a static frontend served from the `public/` directory and serverless backend functions stored in `netlify/functions/`.
+
+There is no separate frontend build step. Netlify Dev handles local serving and function routing.
+
 
 ## 📂 Project Structure
 
