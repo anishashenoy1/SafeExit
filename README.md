@@ -146,6 +146,18 @@ npm run dev:local
 
 Note that database-dependent features may require additional local database configuration.
 
+### Deployment Architecture
+
+SafeExit uses a static frontend and a serverless backend architecture.
+
+- **Frontend:** The website is deployed on Vercel.
+- **Frontend files:** HTML, CSS and JavaScript files are served from the `public/` directory.
+- **Backend:** Netlify Functions are used for server-side API operations.
+- **Database:** Netlify Database is used for persistent data storage.
+- **Local development:** Netlify CLI is used to serve the application and handle local function routing.
+
+The frontend communicates with backend functionality through API requests.
+
 ### Project Architecture
 
 SafeExit uses a static frontend served from the `public/` directory and serverless backend functions stored in `netlify/functions/`.
@@ -189,6 +201,19 @@ Current areas for improvement include:
 - Testing features and improving overall reliability.
 
 Development and testing are ongoing.
+
+### Future Improvements
+
+Some areas planned for further development include:
+
+- Improving API error handling and response validation.
+- Strengthening frontend reliability and accessibility.
+- Completing and testing live location-sharing functionality.
+- Improving backend integration and data consistency.
+- Introducing automated tests for important application features.
+- Improving responsive behaviour across different devices.
+
+These improvements will be addressed as development progresses.
 
 ## 🔒 Safety and Privacy
 
