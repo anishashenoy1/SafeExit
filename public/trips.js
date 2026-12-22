@@ -32,10 +32,30 @@
 
   async function request(path, options = {}) {
     const response = await fetch('/api/' + path, {
-      ...options, headers: {'Content-Type': 'application/json'}, credentials: 'same-origin'
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+      },
+      credentials: 'same-origin'
     });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Unable to save. Try again.');
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      if (!response.ok) {
+        throw new Error('Unable to connect right now. Please try again.');
+      }
+
+      throw new Error('The server returned an unexpected response. Please try again.');
+    }
+
+    if (!response.ok) {
+      throw new Error(data?.error || 'Unable to save. Try again.');
+    }
+
     return data;
   }
 
