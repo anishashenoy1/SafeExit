@@ -9,13 +9,13 @@ The project is currently being improved, with a focus on making its features mor
 🌐 **Live Website:** https://safeexit-one.vercel.app/
 
 ---
-
 ## 📌 Table of Contents
 
 - [Overview](#-overview)
 - [Features](#-features)
 - [Technology Stack](#️-technology-stack)
 - [Local Development](#-local-development)
+- [Deployment Architecture](#-deployment-architecture)
 - [Project Structure](#-project-structure)
 - [Development Status](#-development-status)
 - [Safety and Privacy](#-safety-and-privacy)
