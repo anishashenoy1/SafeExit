@@ -17,8 +17,23 @@
       headers:{...(body ? {'Content-Type':'application/json'} : {}), ...(token ? {'X-SafeExit-Link':token} : {})},
       ...(body ? {body:JSON.stringify(body)} : {}),
     });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Unable to connect. Please retry.');
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      if (!response.ok) {
+        throw new Error('Unable to connect. Please retry.');
+      }
+
+      throw new Error('The server returned an unexpected response. Please retry.');
+    }
+
+    if (!response.ok) {
+      throw new Error(data?.error || 'Unable to connect. Please retry.');
+    }
+
     return data;
   }
   function stopTracking() {
