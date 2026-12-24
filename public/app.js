@@ -66,12 +66,41 @@
     $('copyArea').classList.add('hidden');$('copyPlan').textContent='Show plan text to copy';$('copyNote').textContent='Your plan stays on this page; no message is sent.';
     toast('Your Plan B is ready.');
   });
-  $('copyPlan').addEventListener('click', () => {
-    const area=$('copyArea');
-    if(!area.classList.contains('hidden')){area.classList.add('hidden');$('copyPlan').textContent='Show plan text to copy';return;}
-    const text='SAFEEXIT PLAN B\nFallback: '+$('planFallback').textContent+'\n'+$('planDeadline').textContent+'\n'+[...$('planSteps').querySelectorAll('p')].map((p,i)=>(i+1)+'. '+p.textContent).join('\n')+'\n'+$('planContact').textContent;
-    area.value=text;area.classList.remove('hidden');area.focus();area.select();$('copyPlan').textContent='Hide plan text';$('copyNote').textContent='Text selected. Use Ctrl+C / Copy on your device.';
+
+  $('copyPlan').addEventListener('click', async () => {
+    const area = $('copyArea');
+
+    if (!area.classList.contains('hidden')) {
+      area.classList.add('hidden');
+      $('copyPlan').textContent = 'Show plan text to copy';
+      return;
+    }
+
+    const text = 'SAFEEXIT PLAN B\nFallback: ' + $('planFallback').textContent + '\n' +
+      $('planDeadline').textContent + '\n' +
+      [...$('planSteps').querySelectorAll('p')]
+        .map((p, i) => (i + 1) + '. ' + p.textContent)
+        .join('\n') + '\n' + $('planContact').textContent;
+
+    area.value = text;
+    area.classList.remove('hidden');
+    area.focus();
+    area.select();
+
+    $('copyPlan').textContent = 'Hide plan text';
+
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API unavailable');
+      }
+
+      await navigator.clipboard.writeText(text);
+      $('copyNote').textContent = 'Plan B copied successfully!';
+    } catch {
+      $('copyNote').textContent = 'Automatic copying unavailable. Text selected — use Ctrl+C / Copy on your device.';
+    }
   });
+
   const help={
     staff:{emoji:'▣',title:'Find a staffed public place',phrase:'“Excuse me, I need some help. May I wait here while I contact someone?”',steps:['Move towards a staffed, public place if it is safe to do so.','Tell a staff member what kind of help you need.','Use your own judgement about whether the location feels safe.']},
     contact:{emoji:'♡',title:'Contact someone I trust',phrase:'“I don’t feel comfortable right now. Can you call me? I’ll tell you where I am and what I need.”',steps:['Share your location directly through a trusted method if you choose.','Agree on a clear next check-in.','If you are in immediate danger, seek local emergency help.']},
